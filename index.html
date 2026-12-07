@@ -1,188 +1,118 @@
-<a href="#about" class="btn">Explore My Website</a>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Adarsh | My Portfolio</title>
+<title>Adarsh Calculator</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
 body {
-    background: #0b1120;
-    color: white;
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
+  background: #0b1120;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 25px 15px;
 }
 
-header {
-    padding: 20px;
-    text-align: center;
-    background: #111c30;
-    border-bottom: 1px solid #26354d;
+.container {
+  max-width: 400px;
+  margin: 40px auto;
+  background: #162238;
+  padding: 25px;
+  border-radius: 18px;
 }
 
-header h2 {
-    color: #00d9ff;
+h1 { color: #00d9ff; }
+
+input, select {
+  width: 90%;
+  padding: 13px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: none;
+  font-size: 17px;
 }
 
-nav {
-    margin-top: 12px;
+button {
+  background: #00d9ff;
+  color: #07111f;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  margin-top: 15px;
+  cursor: pointer;
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    margin: 10px;
-}
-
-.hero {
-    text-align: center;
-    padding: 80px 20px;
-}
-
-.hero h1 {
-    font-size: 38px;
-    color: #00d9ff;
-}
-
-.hero p {
-    margin: 15px 0;
-    color: #cbd5e1;
-}
-
-.btn {
-    display: inline-block;
-    background: #00d9ff;
-    color: #07111f;
-    padding: 12px 25px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-section {
-    padding: 45px 20px;
-    text-align: center;
-}
-
-section h2 {
-    color: #00d9ff;
-    margin-bottom: 20px;
-}
-
-.card {
-    background: #162238;
-    padding: 22px;
-    margin: 15px auto;
-    max-width: 450px;
-    border-radius: 12px;
-    border: 1px solid #263b58;
-}
-
-.skills span {
-    display: inline-block;
-    background: #162e49;
-    padding: 10px 16px;
-    margin: 6px;
-    border-radius: 8px;
-}
-
-footer {
-    text-align: center;
-    padding: 25px;
-    background: #111c30;
-    color: #aab8ca;
-}
-
-@media (max-width: 500px) {
-    .hero h1 {
-        font-size: 30px;
-    }
-
-    nav a {
-        margin: 5px;
-        font-size: 13px;
-    }
+#result {
+  color: #00ffae;
+  font-size: 25px;
+  margin-top: 20px;
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <h2>ADARSH</h2>
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-    </nav>
-</header>
+<div class="container">
 
-<div class="hero" id="home">
-    <h1>Hello, I'm Adarsh!</h1>
-    <h2>Future Developer</h2>
-    <p>Learning Coding, AI and Website Development.</p>
-    <a href="#about" class="btn">Explore My Website</a>
+<h1>Adarsh Calculator</h1>
+<p>My First JavaScript Project</p>
+
+<input type="number" id="num1"
+placeholder="Enter First Number">
+
+<select id="operator">
+<option value="+">Addition (+)</option>
+<option value="-">Subtraction (-)</option>
+<option value="*">Multiplication (*)</option>
+<option value="/">Division (/)</option>
+</select>
+
+<input type="number" id="num2"
+placeholder="Enter Second Number">
+
+<button onclick="calculate()">Calculate</button>
+
+<h2 id="result">Result: 0</h2>
+
 </div>
 
-<section id="about">
-    <h2>About Me</h2>
-    <div class="card">
-        <p>
-        Hello! My name is Adarsh.
-        I am learning Web Development,
-        Programming and Artificial Intelligence.
-        My goal is to build amazing digital projects.
-        </p>
-    </div>
-</section>
-
-<section id="skills">
-    <h2>My Skills</h2>
-    <div class="card skills">
-        <span>HTML</span>
-        <span>CSS</span>
-        <span>GitHub</span>
-        <span>AI Tools</span>
-        <span>Learning JavaScript</span>
-    </div>
-</section>
-
-<section id="projects">
-    <h2>My Projects</h2>
-    <div class="card">
-        <h3>My First Website</h3>
-        <p>My first project created using HTML and CSS.</p>
-    </div>
-    <div class="card">
-        <h3>Future AI Projects</h3>
-        <p>More exciting projects coming soon!</p>
-    </div>
-</section>
-
-<footer>
-    <p>Created by Adarsh</p>
-    <p>Learning Something New Every Day!</p>
-</footer>
-
-</body>
-    </html>
-
 <script>
-document.getElementById("helloBtn")
-.addEventListener("click", function() {
+function calculate() {
 
-    document.getElementById("message")
-    .innerHTML = "Hello Adarsh! JavaScript is Working!";
+  let a = Number(document.getElementById("num1").value);
+  let b = Number(document.getElementById("num2").value);
 
-});
+  let op = document.getElementById("operator").value;
+
+  let answer;
+
+  if (op === "+") {
+    answer = a + b;
+  }
+  else if (op === "-") {
+    answer = a - b;
+  }
+  else if (op === "*") {
+    answer = a * b;
+  }
+  else if (op === "/") {
+
+    if (b === 0) {
+      document.getElementById("result").innerText =
+      "Cannot divide by zero!";
+      return;
+    }
+
+    answer = a / b;
+  }
+
+  document.getElementById("result").innerText =
+  "Result: " + answer;
+}
 </script>
 
-            
+</body>
+</html>
